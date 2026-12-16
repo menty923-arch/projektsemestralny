@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System oznakowania kampusu – Jagiellońska 88</title>
+<meta name="description" content="Projekt semestralny: wpływ systemu oznakowania na komfort poruszania się studentów po kampusie przy ul. Jagiellońskiej 88.">
+<style>
+  :root{--dk:#14323A;--dk2:#1E4650;--yl:#F2B705;--tl:#2E7D8C;--lt:#EEF3F4;--mut:#6B8A91;--w:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--lt);color:var(--dk);line-height:1.5}
+  a{color:inherit}
+  header{background:var(--dk);color:var(--w);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(76deg,transparent 0 118px,rgba(255,255,255,.05) 118px 122px),
+    repeating-linear-gradient(-14deg,transparent 0 118px,rgba(255,255,255,.05) 118px 122px);pointer-events:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .hero{padding:56px 0 48px;position:relative;z-index:1}
+  .tag{display:inline-block;background:var(--yl);color:var(--dk);font-weight:700;font-size:13px;letter-spacing:.12em;padding:6px 22px 6px 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+  h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(28px,4.4vw,48px);line-height:1.12;margin:18px 0 10px;max-width:820px}
+  .sub{color:#C9D8DB;font-size:19px}
+  .meta{color:#C9D8DB;font-size:15px;margin-top:18px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--yl);color:var(--dk);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;font-size:16px;border:0;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--w);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .btn:hover{filter:brightness(1.07)}
+  main{padding:36px 0 60px}
+  h2{font-family:Arial,Helvetica,sans-serif;font-size:28px;margin-bottom:16px}
+  .viewer{background:var(--w);border-radius:16px;box-shadow:0 6px 30px rgba(20,50,58,.12);padding:16px}
+  .stage{position:relative;aspect-ratio:16/9;background:var(--dk);border-radius:10px;overflow:hidden}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease}
+  .stage img.on{opacity:1}
+  .hot{position:absolute;display:none;border-radius:8px;cursor:pointer}
+  .hot:hover{box-shadow:0 0 0 3px var(--yl)}
+  .nav{position:absolute;top:0;bottom:0;width:18%;border:0;background:transparent;cursor:pointer;z-index:2}
+  .nav.prev{left:0}.nav.next{right:0}
+  .bar{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .ctl{background:var(--dk);color:var(--yl);border:0;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;font-weight:700}
+  .ctl.txt{width:auto;padding:0 14px;font-size:14px}
+  .count{font-weight:700;min-width:64px;text-align:center}
+  .ttl{flex:1;min-width:180px;color:var(--mut);font-size:15px}
+  .prog{height:5px;background:var(--lt);border-radius:3px;margin-top:12px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--yl);width:0;transition:width .3s}
+  .notes{display:none;margin-top:14px;background:var(--lt);border-radius:10px;padding:14px 16px;font-size:16px;white-space:pre-line}
+  .notes.show{display:block}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
+  .thumbs button{border:0;padding:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden;outline:3px solid transparent;position:relative}
+  .thumbs button.on{outline-color:var(--yl)}
+  .thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .thumbs span{position:absolute;left:6px;top:6px;background:var(--dk);color:var(--yl);font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px}
+  .map{margin-top:44px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+  .map iframe{width:100%;height:440px;border:0;border-radius:16px;box-shadow:0 6px 30px rgba(20,50,58,.12)}
+  .card{background:var(--dk);color:var(--w);border-radius:16px;padding:24px}
+  .card h3{color:var(--yl);font-size:13px;letter-spacing:.14em;margin-bottom:10px}
+  .card p{color:#C9D8DB;margin-bottom:16px}
+  .card ol{padding-left:20px;color:#E6EEF0}.card li{margin-bottom:8px}
+  .stage:fullscreen{border-radius:0}
+  footer{background:var(--dk);color:#C9D8DB;font-size:14px;padding:24px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:860px){.map{grid-template-columns:1fr}.map iframe{height:340px}}
+  @media (prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <span class="tag">PROJEKT SEMESTRALNY</span>
+    <h1>Wpływ systemu oznakowania na komfort poruszania się studentów</h1>
+    <p class="sub">Kampus przy ul. Jagiellońskiej 88, Warszawa</p>
+    <p class="meta">Autorzy: Turczyk, Sowa, Świerzbin · Prowadząca: Magdalena Bysygier-Lisowska</p>
+    <div class="btns">
+      <a class="btn" href="#prezentacja">▶ Zobacz prezentację</a>
+      <a class="btn ghost" href="Prezentacja_oznakowanie_kampusu.pptx" download>⬇ Pobierz PowerPoint</a>
+      <a class="btn ghost" href="#mapa">📍 Mapa kampusu</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="prezentacja">
+    <h2>Prezentacja</h2>
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <button class="nav prev" aria-label="Poprzedni slajd" onclick="go(cur-1)"></button>
+        <button class="nav next" aria-label="Następny slajd" onclick="go(cur+1)"></button>
+        <a class="hot" data-slide="11" style="left:39.5%;top:23.1%;width:26.5%;height:13.4%" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa" target="_blank" rel="noopener" title="Otwórz mapę"></a>
+        <a class="hot" data-slide="11" style="left:67.5%;top:23.1%;width:26.5%;height:13.4%" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa" target="_blank" rel="noopener" title="Wyznacz trasę"></a>
+        <a class="hot" data-slide="11" style="left:6%;top:23.1%;width:30%;height:61.3%" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa" target="_blank" rel="noopener" title="Otwórz w Google Maps"></a>
+      </div>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="bar">
+        <button class="ctl" onclick="go(cur-1)" aria-label="Poprzedni">‹</button>
+        <span class="count" id="count">1 / 20</span>
+        <button class="ctl" onclick="go(cur+1)" aria-label="Następny">›</button>
+        <span class="ttl" id="ttl"></span>
+        <button class="ctl txt" onclick="toggleNotes()">Notatki (N)</button>
+        <button class="ctl txt" onclick="full()">Pełny ekran (F)</button>
+      </div>
+      <div class="notes" id="notes"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <section id="mapa" class="map">
+    <iframe title="Mapa: ul. Jagiellońska 88, Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa&z=17&output=embed"></iframe>
+    <div class="card">
+      <h3>SPRAWDŹ SAM</h3>
+      <p>Spróbuj trafić na kampus przy ul. Jagiellońskiej 88 – czy oznakowanie Ci pomaga?</p>
+      <ol>
+        <li>Przybliż mapę i znajdź wjazd na teren kampusu.</li>
+        <li>Otwórz Google Maps i przeciągnij żółtego ludzika na ulicę, by wejść w Street View.</li>
+        <li>Rozejrzyj się: gdzie brakuje tablic kierunkowych?</li>
+      </ol>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps</a>
+        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Jagiello%C5%84ska%2088%2C%20Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Projekt semestralny · System oznakowania kampusu przy ul. Jagiellońskiej 88</span>
+    <span>Zdjęcie stanu obecnego: Google Maps (Street View), 2025 · wizualizacje poglądowe</span>
+  </div>
+</footer>
+
+<script>
+const META = {"notes": ["Dzień dobry. Przedstawiamy projekt dotyczący tego, jak system oznakowania wpływa na komfort poruszania się studentów po kampusie przy ul. Jagiellońskiej 88.", "Oznakowanie pełni funkcję informacyjną: pomaga rozpoznać budynki, wybrać kierunek i dotrzeć do celu. Jest szczególnie ważne dla osób, które nie znają kampusu. Naszym punktem wyjścia był problem z odnajdywaniem budynku przy ul. Jagiellońskiej 88.", "Celem głównym jest przygotowanie propozycji usprawnienia oznakowania. Cele szczegółowe to rozpoznanie trudności użytkowników oraz opracowanie propozycji nowych oznaczeń.", "Postawiliśmy trzy pytania badawcze: kiedy pojawiają się trudności z orientacją, jakie braki oznakowania je powodują i co w obecnym systemie wymaga poprawy.", "Przeprowadziliśmy ankietę wśród 10 studentów oraz obserwację oznakowania na terenie kampusu. Zakres obejmował układ kampusu, ciągi komunikacyjne, czytelność oznaczeń i trudności użytkowników.", "Przechodzimy do wyników: ankieta, obserwacja oznakowania i wypowiedzi studentów.", "Najważniejszy wynik ankiety: 9 z 10 studentów miało trudność z odnalezieniem właściwego budynku, czyli 90%. Pamiętajmy, że to niewielka grupa, więc wynik pokazuje skalę problemu w tej grupie, a nie wśród wszystkich użytkowników kampusu.", "Po lewej stan obecny z 2025 roku (zdjęcie z Google Maps): przy wjeździe stoi reklama serwisu ekspresów, a oznaczenia uczelni nie ma. Po prawej wizualizacja – tak mógłby wyglądać pylon uczelni w tym samym miejscu. Podczas obserwacji zauważyliśmy dwa problemy: brak tablic informacyjnych oraz słabą widoczność istniejących oznaczeń.", "Przypisaliśmy każdą z 10 wypowiedzi do kategorii – jedna wypowiedź mogła trafić do kilku.\nNawigacja bez dokładnej pinezki: wypowiedzi 1, 2, 4, 6, 7, 8, 10 (7).\nTrudno znaleźć wejście lub budynek: 1, 3, 4, 5, 8, 9, 10 (7).\nPierwszy dojazd, nowi studenci: 2, 5, 7 (3).\nTaksówka i dojazd autem: 9 (1).\nSpóźnienie na zajęcia: 5 (1).\nNajczęściej powtarzają się dwa wątki: nawigacja prowadzi tylko w okolice uczelni, a na miejscu trudno znaleźć właściwe wejście.", "Studenci wskazywali, że problem zaczyna się już przed wejściem na kampus: nawigacja prowadzi w okolice uczelni, ale nie pod samo wejście, a brak dokładnej pinezki utrudnia dojazd także taksówką czy podwożenie.\n\nWszystkie wypowiedzi z ankiety (10 osób):\n1. „Google Maps nie pokazuje mi dokładnie wejścia do uczelni. Musiałem szukać budynku na własną rękę”.\n2. „Pierwszy raz jechałam na zajęcia i kompletnie nie wiedziałam, gdzie wysiąść. Przydałaby się konkretna pinezka”.\n3. „Sam adres Jagiellońska 88 niewiele mi mówił. Dopiero po dłuższym szukaniu udało mi się znaleźć właściwe miejsce”.\n4. „Najbardziej irytujące jest to, że nawigacja prowadzi mnie w okolice, ale niekoniecznie pod samo wejście”.\n5. „Spóźniłem się na pierwsze zajęcia, bo nie mogłem znaleźć odpowiedniego budynku. Oznaczenie lokalizacji bardzo by pomogło”.\n6. „Przyjeżdżam z innej części Warszawy i nie znam tej okolicy. Bez dokładnej lokalizacji naprawdę łatwo się pogubić”.\n7. „Uważam, że uczelnia powinna zadbać o widoczną pinezkę w Google Maps. To podstawowa rzecz dla nowych studentów”.\n8. „Musiałam pytać przechodniów o drogę, ponieważ nawigacja nie wskazywała mi dokładnego miejsca”.\n9. „Kiedy zamawiam taksówkę, też pojawia się problem. Kierowca nie zawsze wie, gdzie dokładnie znajduje się wejście do uczelni”.\n10. „Wystarczyłoby poprawić oznaczenie lokalizacji w Google Maps, żeby oszczędzić studentom niepotrzebnego stresu i szukania budynku”.", "Teraz możecie sprawdzić to sami. Klikamy „Otwórz mapę” (potrzebny internet) i przeciągamy żółtego ludzika na ulicę, żeby zobaczyć okolicę budynku w Street View. Publiczność może też zeskanować kod QR telefonem.", "Wnioski: problem z orientacją był w badanej grupie częsty, obserwacje są zgodne z problemem badawczym, a ze względu na małą próbę traktujemy wyniki jako rozpoznanie problemu. Wyniki potwierdzają zasadność dalszych prac.", "Przechodzimy do naszej propozycji: założenia nowego systemu, projekt oznaczeń, koszt, wykonawcy i plan wdrożenia.", "Nowy system opiera się na czterech zasadach: hierarchii informacji, widoczności, oznakowaniu punktów decyzyjnych i zgodności z mapą online. Całość ma być spójna – jeden kolor, krój pisma i zestaw piktogramów.", "Oznaczenia rozmieszczamy wzdłuż trasy, którą pokonuje student: od przystanku, przez wejście na teren i rozwidlenia ścieżek, aż do budynku i konkretnej sali. Każda tablica ma kod QR prowadzący do dokładnej pinezki wejścia.", "Tak mogłyby wyglądać elementy nowego systemu: pylon z mapą kampusu przy wejściu, stojak kierunkowy jako szybkie rozwiązanie na pierwszy etap i tabliczki sal z dużym numerem i piktogramem. Kolorystyka nawiązuje do identyfikacji uczelni.", "Koszt szacujemy orientacyjnie na około 15–37 tys. zł brutto, przy założonych ilościach: 1 pylon, 4 tablice kierunkowe, 1 oznaczenie elewacji, 4 plany pięter, 40 tabliczek sal.\nWidełki przyjęliśmy na podstawie cen z ofert firm reklamowych i sklepów (np. reklama świetlna od ok. 1700 zł za m², aluminiowe tabliczki na drzwi ok. 60–90 zł). Dokładny koszt pokaże zapytanie ofertowe.\nPinezkę wejścia w Google Maps uczelnia może poprawić sama, bez kosztów, w swoim Profilu Firmy w Google.", "Zamawiającym byłaby uczelnia. Projekt może przygotować projektant lub agencja graficzna, a produkcję i montaż – firma reklamowa. Pinezkę w Google Maps poprawi dział marketingu. Wykonawcę najlepiej wybrać przez zapytanie ofertowe do kilku firm.", "Proponujemy wdrożenie etapami. Od razu można poprawić pinezkę w Google Maps i postawić tymczasowe tablice. Potem projekt i wybór wykonawcy, następnie produkcja i montaż. Na końcu sprawdzamy efekt ponowną ankietą i obserwacją.", "Dziękujemy za uwagę. Chętnie odpowiemy na pytania."], "titles": ["Wpływ systemu oznakowania na komfort poruszania się studentów", "Dlaczego zajęliśmy się oznakowaniem", "Cel projektu", "Pytania badawcze", "Jak zbadaliśmy problem", "Co ustaliliśmy", "Wynik ankiety: 9 na 10 miało problem", "Obserwacja wskazała dwa główne problemy", "Co powtarza się w wypowiedziach", "Głos studentów: dojazd i szukanie wejścia", "Sprawdź sam: trasa na Jagiellońską 88", "Wnioski", "Nasza propozycja", "Założenia nowego systemu oznakowania", "Projekt oznaczeń na trasie studenta", "Jak to może wyglądać", "Ile to może kosztować", "Kto mógłby to zrobić", "Plan wdrożenia", "Dziękujemy za uwagę"]};
+const N = META.titles.length;
+const stage = document.getElementById('stage');
+const imgs = [];
+for (let i = 0; i < N; i++) {
+  const im = document.createElement('img');
+  const n = String(i + 1).padStart(2, '0');
+  im.src = 'slides/s-' + n + '.jpg';
+  im.alt = 'Slajd ' + (i + 1) + ': ' + META.titles[i];
+  im.loading = i < 2 ? 'eager' : 'lazy';
+  stage.insertBefore(im, stage.firstChild);
+  imgs.push(im);
+  const b = document.createElement('button');
+  b.innerHTML = '<img src="slides/s-' + n + '.jpg" alt="" loading="lazy"><span>' + (i + 1) + '</span>';
+  b.title = META.titles[i];
+  b.onclick = () => { go(i); document.getElementById('prezentacja').scrollIntoView({behavior: 'smooth'}); };
+  document.getElementById('thumbs').appendChild(b);
+}
+let cur = 0;
+function go(i) {
+  if (i < 0 || i >= N) return;
+  imgs[cur].classList.remove('on');
+  document.querySelectorAll('.thumbs button')[cur].classList.remove('on');
+  cur = i;
+  imgs[cur].classList.add('on');
+  if (imgs[cur + 1]) imgs[cur + 1].loading = 'eager';
+  document.querySelectorAll('.thumbs button')[cur].classList.add('on');
+  document.getElementById('count').textContent = (cur + 1) + ' / ' + N;
+  document.getElementById('ttl').textContent = META.titles[cur];
+  document.getElementById('notes').textContent = META.notes[cur] || '—';
+  document.getElementById('prog').style.width = ((cur + 1) / N * 100) + '%';
+  document.querySelectorAll('.hot').forEach(h => h.style.display = (+h.dataset.slide === cur + 1) ? 'block' : 'none');
+  history.replaceState(null, '', '#slajd-' + (cur + 1));
+}
+function toggleNotes() { document.getElementById('notes').classList.toggle('show'); }
+function full() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (stage.requestFullscreen) stage.requestFullscreen();
+}
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(N - 1);
+  else if (e.key.toLowerCase() === 'n') toggleNotes();
+  else if (e.key.toLowerCase() === 'f') full();
+});
+let tx = null;
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+stage.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  tx = null;
+});
+const m = location.hash.match(/slajd-(\d+)/);
+go(m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0);
+</script>
+</body>
+</html>
