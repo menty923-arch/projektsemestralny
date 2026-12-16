@@ -6,3 +6,4 @@ Autorzy: Turczyk, Sowa, Świerzbin · Prowadząca: Magdalena Bysygier-Lisowska
 
 - `index.html` – strona z prezentacją (strzałki / swipe, pełny ekran: F, notatki: N)
 - `Prezentacja_oznakowanie_kampusu.pptx` – prezentacja do pobrania
+- `Sprawozdanie_system_oznakowania_kampusu.pdf` – sprawozdanie z realizacji projektu
